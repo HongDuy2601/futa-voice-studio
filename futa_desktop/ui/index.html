@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FUTA Voice Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-logo" src="assets/futaland-white.png" alt="FUTA Land" />
+      <div class="brand-text">
+        <div class="title">Voice Studio</div>
+        <div class="subtitle">Chất lượng là danh dự · OmniVoice TTS đa ngôn ngữ</div>
+      </div>
+    </div>
+    <div class="status" id="status">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">Đang kiểm tra server…</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <nav class="tabs">
+      <button class="tab active" data-tab="auto">🎙️ Auto Voice</button>
+      <button class="tab" data-tab="design">🎛️ Voice Design</button>
+      <button class="tab" data-tab="clone">👤 Voice Cloning</button>
+      <button class="tab" data-tab="history">🗂 Lịch sử</button>
+    </nav>
+
+    <section class="panel">
+      <!-- AUTO VOICE -->
+      <div class="tab-panel active" id="panel-auto">
+        <h2>Auto Voice</h2>
+        <p class="hint">Nhập văn bản tiếng Việt — mô hình tự chọn giọng.</p>
+
+        <label>Văn bản</label>
+        <textarea id="autoText" rows="6" placeholder="Vd: Xin chào quý khách, FUTA Land kính chào quý anh chị."></textarea>
+
+        <div class="row">
+          <div class="field">
+            <label>Số bước (chất lượng)</label>
+            <input type="range" id="autoStep" min="8" max="48" value="32" />
+            <span class="value" id="autoStepVal">32</span>
+          </div>
+          <div class="field">
+            <label>Tốc độ</label>
+            <input type="range" id="autoSpeed" min="0.5" max="1.8" step="0.05" value="1.0" />
+            <span class="value" id="autoSpeedVal">1.00x</span>
+          </div>
+        </div>
+
+        <button class="primary" data-action="auto">▶︎ Sinh giọng</button>
+      </div>
+
+      <!-- VOICE DESIGN -->
+      <div class="tab-panel" id="panel-design">
+        <h2>Voice Design</h2>
+        <p class="hint">Mô tả giọng bằng thuộc tính. Chọn ít nhất giới tính + độ tuổi để chất lượng ổn định.</p>
+
+        <label>Văn bản</label>
+        <textarea id="designText" rows="5" placeholder="Vd: Dự án FUTA Tower tọa lạc trung tâm quận Một, view sông Sài Gòn."></textarea>
+
+        <div class="row chips-row">
+          <div class="field">
+            <label>Giới tính</label>
+            <div class="chips" data-group="gender">
+              <button class="chip" data-val="female">Nữ</button>
+              <button class="chip" data-val="male">Nam</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Độ tuổi</label>
+            <div class="chips" data-group="age">
+              <button class="chip" data-val="child">Trẻ em</button>
+              <button class="chip" data-val="teenager">Thiếu niên</button>
+              <button class="chip" data-val="young adult">Thanh niên</button>
+              <button class="chip" data-val="middle-aged">Trung niên</button>
+              <button class="chip" data-val="elderly">Lớn tuổi</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Cao độ</label>
+            <div class="chips" data-group="pitch">
+              <button class="chip" data-val="very low pitch">Rất trầm</button>
+              <button class="chip" data-val="low pitch">Trầm</button>
+              <button class="chip" data-val="moderate pitch">Vừa</button>
+              <button class="chip" data-val="high pitch">Cao</button>
+              <button class="chip" data-val="very high pitch">Rất cao</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="instruct-preview">
+          <code id="instructPreview">(chưa chọn thuộc tính nào)</code>
+        </div>
+
+        <button class="primary" data-action="design">▶︎ Sinh giọng (Design)</button>
+      </div>
+
+      <!-- VOICE CLONING -->
+      <div class="tab-panel" id="panel-clone">
+        <h2>Voice Cloning</h2>
+        <p class="hint">Upload 3–10 giây audio mẫu để clone giọng. Hỗ trợ: <b>WAV, MP3, M4A, AAC, MP4, OGG, OPUS, FLAC, WMA, AMR, WebM</b> (file iPhone Voice Memo .m4a OK). Nên cùng ngôn ngữ với văn bản đầu ra.</p>
+
+        <label>Văn bản</label>
+        <textarea id="cloneText" rows="5" placeholder="Vd: Cảm ơn anh đã đăng ký tham quan dự án."></textarea>
+
+        <label>File audio mẫu</label>
+        <input type="file" id="cloneFile" accept=".wav,.mp3,.m4a,.aac,.mp4,.ogg,.opus,.flac,.wma,.amr,.webm,.aiff,.aif,audio/*" />
+
+        <label>Lời thoại của audio mẫu <em class="opt">(tuỳ chọn — bỏ trống sẽ dùng Whisper ASR)</em></label>
+        <textarea id="cloneRefText" rows="2" placeholder="Vd: Transcription of the reference audio."></textarea>
+
+        <button class="primary" data-action="clone">▶︎ Clone &amp; Sinh giọng</button>
+      </div>
+
+      <!-- HISTORY -->
+      <div class="tab-panel" id="panel-history">
+        <h2>Lịch sử phiên</h2>
+        <p class="hint">Audio đã sinh trong phiên này. Đóng app sẽ mất — chuyển sang lưu file ổ cứng ở bản sau.</p>
+        <div id="historyList" class="history-list">
+          <div class="empty">Chưa có audio nào.</div>
+        </div>
+      </div>
+
+      <!-- PLAYER -->
+      <div class="player" id="player" hidden>
+        <div class="player-header">
+          <strong>🔊 Audio mới sinh</strong>
+          <span class="meta" id="playerMeta"></span>
+        </div>
+        <audio id="audioEl" controls></audio>
+        <div class="player-actions">
+          <button id="downloadBtn">⬇︎ Tải về</button>
+          <button id="addHistoryBtn" hidden>＋ Thêm vào lịch sử</button>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" hidden></div>
+
+      <footer class="brand-footer">
+        <span>© 2026 FUTA Land <span class="accent-dot">●</span> Powered by OmniVoice (Apache-2.0)</span>
+        <span class="slogan">"Chất lượng là danh dự"</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
